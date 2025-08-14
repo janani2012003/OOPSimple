@@ -1,0 +1,95 @@
+abstract class Building {
+    String address;
+    int floors;
+
+    public Building(String address, int floors) {
+        this.address = address;
+        this.floors = floors;
+    }
+    abstract void build();
+}
+class House extends Building {
+    private String owner; 
+    private int rooms;    
+    static String country = "India";
+    public House(String address, int floors, String owner, int rooms) {
+        super(address, floors);
+        this.owner = owner;
+        this.rooms = rooms;
+    }
+    public House(String address, int rooms) {
+        super(address, 1);
+        this.owner = "Unknown";
+        this.rooms = rooms;
+    }
+    public String getOwner() {
+        return owner;
+    }
+
+    public void setOwner(String owner) {
+        this.owner = owner;
+    }
+
+    public int getRooms() {
+        return rooms;
+    }
+
+    public void setRooms(int rooms) {
+        this.rooms = rooms;
+    }
+    public void renovate(String feature) {
+        System.out.println("Renovating house with: " + feature);
+    }
+
+    public void renovate(String feature, double cost) {
+        System.out.println("Renovating house with: " + feature + " costing ₹" + (int)cost);
+    }
+    @Override
+    public void build() {
+        System.out.println("Building a beautiful house with " + rooms + " rooms in " + address);
+    }
+
+    public void showDetails() {
+        System.out.println("House owned by: " + owner + " | Rooms: " + rooms +
+                " | Floors: " + floors + " | Address: " + address +
+                " | Country: " + country);
+    }
+}
+class Villa extends House {
+    private boolean hasSwimmingPool;
+
+    public Villa(String address, int floors, String owner, int rooms, boolean hasSwimmingPool) {
+        super(address, floors, owner, rooms);
+        this.hasSwimmingPool = hasSwimmingPool;
+    }
+
+    @Override
+    public void build() {
+        System.out.println("Building a luxurious villa with swimming pool in " + super.address);
+    }
+
+    @Override
+    public void showDetails() {
+        super.showDetails();
+        System.out.println("Swimming Pool: " + (hasSwimmingPool ? "Yes" : "No"));
+    }
+}
+
+public class OOPSimple {
+    public static void main(String[] args) {
+        House h1 = new House("Chennai", 2, "Krishna", 3);
+        h1.build();
+        h1.showDetails();
+        System.out.println();
+        House h2 = new House("Coimbatore", 2);
+        h2.build();
+        h2.showDetails();
+        System.out.println();
+        h1.renovate("Garden");
+        h1.renovate("Balcony", 50000);
+        System.out.println();
+        Villa v1 = new Villa("ECR, Chennai", 3, "Boss", 5, true);
+        v1.build();
+        v1.showDetails();
+    }
+}
